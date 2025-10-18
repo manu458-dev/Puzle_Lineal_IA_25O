@@ -88,6 +88,11 @@ body {
     font-size: 20px;
 }
 
+img.icon {
+    width: 100px;
+}
+
+
 #box-container {
     display: flex;
     flex-direction: row;
@@ -121,4 +126,9 @@ body {
 }
 #automatic-container {
     background-color: rgba(255, 0, 0, 0.174);
+}
+
+#manual-container p {
+    display: flex;
+    align-items: center;
 }
