@@ -57,6 +57,11 @@ class ColasGLL {
     isEmpty() {
         return this.front == null;
     }
+
+    clearQueue() {
+        this.front = null;
+        this.bottom = null;
+    }
 }
 
 export default ColasGLL;

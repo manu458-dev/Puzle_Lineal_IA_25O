@@ -4,15 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="./src/public/images/icons8-puzzle-100.png" type="image/x-icon">
+    <link rel="stylesheet" href="./src/css/index.css">
+    <link rel="stylesheet" href="./src/css/fontStyles.css">
     <title>Puzle lineal</title>
 </head>
 <body>
-    <h1>Puzle lineal</h1>
+    <!-- <h1>Puzle lineal</h1>
     <p>Este será la pagina para el puzle lineal</p>
     <button id="enqueue">ENCOLAR</button>
     <button id="see-queue">MOSTRAR COLA</button>
     <button id="desenqueue">DESENCOLAR</button>
     <input type="text" id="input">
+    <script src="./index.js" type="module"></script> -->
+
+    <div id="container">
+        <h2>PUZLE LINEAL</h2>
+
+        <!-- SECTION 1 -->            
+            <section id="box-container">
+                <div class="box">1</div>
+                <div class="box">2</div>
+                <div class="box">3</div>
+                <div class="box">4</div>
+            </section>
+
+        <button class="btn btn-diposition">Cambiar diposición</button>
+        
+        <!-- SECTION 2 -->
+        <section id="modes-container">
+            <div id="manual-container">
+                <h3>RESOLVER MANUALMENTE</h3>
+                <p>
+                    Se ejecutarán las siguientes operaciones en el orden 
+                </p>
+
+                <p>
+                    Operador Izquierda (Casilla 1 y 2)
+                </p>
+
+                <p>
+                    Operador Central (Casilla 2 y 3)
+                </p>
+
+                <p>
+                    Operador Derecha (Casilla 3 y 4)
+                </p>
+
+                <button class="btn btn-inverse">Invertir casillas</button>
+            </div>
+
+            <div id="automatic-container">
+                <h3>RESOLVER AUTOMATICAMENTE</h3>
+                <p>¡Selecciona el método para resolver el puzle!</p>
+                <p>¡Los resultados se verán en el recuadro blanco!</p>
+                <button class="btn btn-BFS">Búsqueda Ciega BFS</button>
+                <button  class="btn btn-DFS">Búsqueda Ciega DFS</button>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="answer-container">
+            El camino hacia la respuesta final es:
+            <p class="text-path"></p>
+        </section>
+    </div>
     <script src="./index.js" type="module"></script>
 </body>    
     

@@ -1,12 +1,13 @@
 
 import Nodo_BFS from "./Nodo_BFS.js";
 import ColasGLL from "./ColasGLL.js";
-import Node from "../utils/Node.js";
 
-class PuzleLineal_CG {
+class PuzleLineal_SG_BFS {
     constructor() {
         this.cola = new ColasGLL();   // frontera
         this.visitados = new Set();   // estados visitados
+        this.pathText = "";
+        this.nodoFinal = null;
     }
 
     // Aplica uno de los tres operadores (L, C, R)
@@ -32,8 +33,8 @@ class PuzleLineal_CG {
     }
 
     // Construcción del árbol y recorrido BFS
-    createTree() {
-        const estadoInicial = [4, 2, 3, 1];
+    createTree(initialState) {
+        const estadoInicial = initialState;
         const estadoMeta = [1, 2, 3, 4];
         const operadores = ["L", "C", "R"];
 
@@ -53,6 +54,7 @@ class PuzleLineal_CG {
             // Verificar si alcanzamos el estado meta
             if (this.esMeta(nodoActual.value, estadoMeta)) {
                 console.log("✅ Solución encontrada!");
+                this.nodoFinal = nodoActual;
                 this.mostrarCamino(nodoActual);
                 return nodoActual;
             }
@@ -83,6 +85,13 @@ class PuzleLineal_CG {
         return null;
     }
 
+    clearAll() {
+        this.cola.clearQueue();
+        this.visitados.clear();
+        this.pathText = "";
+        this.nodoFinal = null;
+    }
+
     // Muestra el camino desde el estado inicial hasta la solución
     mostrarCamino(nodoFinal) {
         let camino = [];
@@ -98,6 +107,23 @@ class PuzleLineal_CG {
             console.log(`Paso ${i}: [${estado.join(", ")}]`);
         });
     }
+
+    obtenerCamino() {
+        let camino = [];
+        let actual = this.nodoFinal;
+
+        while (actual != null) {
+            camino.unshift(actual.value);
+            actual = actual.parent;
+        }
+
+        console.log("🧩 Camino de solución:");
+        camino.forEach((estado) => {
+            this.pathText += " -> " + estado; 
+        });
+
+        return this.pathText;
+    }
 }
 
-export default PuzleLineal_CG;
+export default PuzleLineal_SG_BFS;

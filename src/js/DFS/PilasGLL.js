@@ -33,6 +33,10 @@ class PilasGLL {
             temp = temp.next;
         }
     }
+
+    clearStack() {
+        this.cima = null;
+    }
 }
 
 export default PilasGLL;

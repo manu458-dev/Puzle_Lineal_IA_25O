@@ -1,0 +1,124 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {    
+    margin: 0 auto;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../public/images/background-linear.gif");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+#container {
+    width: 80%;
+    max-width: 85%;
+    max-height: 90vh;
+    height: 90vh;
+    background-color: aqua;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.box {
+    transition: 100ms linear;
+    background-color: brown;
+    width: 3em;
+    height: 3em;
+    margin-inline: 20px;
+
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(100,100,100,0.4);
+    color: white;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box:hover {
+    transform: scale(110%);
+    cursor: crosshair;
+}
+
+.btn {
+    transition: 100ms linear;
+    background-color: bisque;
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    max-width: fit-content;
+}
+
+.btn-green {
+    background-color: green;
+}
+
+.btn:hover {
+    filter: brightness(90%);
+}
+
+.btn:active {
+    transform: scale(90%);
+    filter: brightness(60%);
+}
+
+.btn-diposition {
+    align-self: center;
+    margin: 5px;
+}
+
+.text-path {
+    border-radius: 100%;
+    padding: 10px;
+    text-decoration: underline;
+    width: fit-content;
+    font-size: 20px;
+}
+
+#box-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+#modes-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 50%;
+}
+
+#answer-container {
+    width: 100%;
+    height: 40%;
+    background-color: aliceblue;
+    padding: 10px;
+}
+
+#manual-container, #automatic-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+#manual-container {
+    background-color: rgba(0, 0, 255, 0.156);
+}
+#automatic-container {
+    background-color: rgba(255, 0, 0, 0.174);
+}
